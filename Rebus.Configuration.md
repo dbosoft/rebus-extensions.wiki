@@ -20,7 +20,7 @@ Configure.With(someContainerAdapter)
     .Start();
 ```
 
-So transport configuration is injected via dependency injection. 
+So transport configuration is now injected via dependency injection. 
 
 # Selectors
 
@@ -32,8 +32,8 @@ services.AddSingleton<IRebusTransportConfigurer, DefaultTransportSelector>()
 
 ```
 
-The transport selector will no choose the rebus transport from application configuration `bus:type`. 
-Default selector supports build in transports only - allowed values for type are inmemory or filesystem.
+The transport selector will choose the rebus transport from application configuration entry `bus:type`. 
+Default selector supports build in transports only - allowed values for type are 'inmemory' or 'filesystem'.
 
 ## Selector configuration sections
 
@@ -43,9 +43,10 @@ Selectors are grouped in 3 configuration sectors:
   transport selectors
 
 - store  
-  subscription, saga and timeout storage
+  subscription, saga and timeout storage selectors
 
 - databus  
   databus selectors
 
-Please note: some transports register their own implementation for subscription storage or timeouts. In that case you could create your own version of a selector by inherits from a existing selector and overwriting the configuration name. 
+**Please note:**   
+Some transports register their own implementation for subscription storage or timeouts.  In that case you could create your own version of a selector by inherits from a existing selector and overwriting the configuration name. 
